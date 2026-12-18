@@ -588,7 +588,7 @@ h1 em { display: block; margin-top: 6px; font-weight: 400; color: var(--rose); }
 
   function girisKutusu(sonra) {
     var kap = document.createElement('div');
-    kap.innerHTML = '<h2>Yönetici girişi</h2><label for="ey-kul">Kullanıcı adı</label><input id="ey-kul" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"><label for="ey-sifre">Şifre</label><input id="ey-sifre" type="password" autocomplete="current-password"><div class="msj" role="alert"></div><div class="alt"><button type="button" class="iptal">Sayfaya dön</button><button type="button" class="ana giris">Giriş</button></div>';
+    kap.innerHTML = '<h2>Yönetici girişi</h2><label for="ey-kul">Kullanıcı adı</label><input id="ey-kul" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"><label for="ey-sifre">Şifre</label><input id="ey-sifre" type="password" autocomplete="current-password"><div class="msj" role="alert"></div><div class="alt"><button type="button" class="goster" style="margin-right:auto">Şifreyi göster</button><button type="button" class="iptal">Sayfaya dön</button><button type="button" class="ana giris">Giriş</button></div>';
     var ort = ortKutu(kap);
     var kul = kap.querySelector('#ey-kul'), inp = kap.querySelector('#ey-sifre'), msj = kap.querySelector('.msj'), btn = kap.querySelector('.giris');
     kul.focus();
@@ -602,6 +602,12 @@ h1 em { display: block; margin-top: 6px; font-weight: 400; color: var(--rose); }
     btn.onclick = dene;
     kul.onkeydown = inp.onkeydown = function (e) { if (e.key === 'Enter') dene(); };
     kap.querySelector('.iptal').onclick = function () { location.href = './'; };
+    var gst = kap.querySelector('.goster');
+    gst.onclick = function () {
+      var ac = inp.type === 'password';
+      inp.type = ac ? 'text' : 'password';
+      gst.textContent = ac ? 'Şifreyi gizle' : 'Şifreyi göster';
+    };
   }
 
   function panelKutusu() {
